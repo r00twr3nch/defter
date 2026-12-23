@@ -1,27 +1,35 @@
 # defter
 
-A personal webpage for people who read by starlight.
-
-The front of the site is a résumé. The background is a night sky: constellations drift as you scroll, a meteor crosses now and then, and one small figure — Delphinus, the dolphin — is a door. Find it, and the page opens onto Harâbât, a quieter literary room that is not listed in the navigation.
+The personal site of Yunus Emre Durak. A résumé told as a dive through a night sea.
 
 **[yunusemredurak.com.tr](https://yunusemredurak.com.tr)**
 
-## What is on the page
+## How it works
 
-- A fixed canvas sky. Stars, a slow cloud, and stick-figure constellations drawn in the browser.
-- Lyra, Orion, Scorpius, Cygnus, Aquila, Capricornus, Delphinus, Equuleus, Gemini, and the rest of the summer and autumn field.
-- Occasional shooting stars. They stay out of the way of the text.
-- On a phone the sky thins to four figures so the writing stays readable. Delphinus sits beside the name and pulses, so it is obvious that it can be tapped.
-- Two languages, Turkish and English, switched in place.
+Scrolling plays one continuous shot. A dolphin leaps under the stars, dives through falling code into a sunken city, passes the projects on giant screens (swipe sideways), swims through a vault door as it unlocks, and leaps back out to the stars. It carries the constellation Delphinus and it is a door at any moment. Open it and you are in Harâbât, a quieter literary room that is not listed in the navigation.
 
-## Rooms
+- Camera, dolphin and text all follow one spring-smoothed playhead, so stopping glides to rest.
+- Each line of text has its own moment and place, set in `data-an`.
+- Without WebGL, or with reduced motion turned on, a plain version of the page is shown.
+- Turkish and English, switched in place.
+
+## Files
 
 ```
-index.html        the sky, and the résumé under it
-hakkinda.html     a longer about
-isler.html        selected work
-yazilar/          technical writing
-kenar/            Harâbât — the literary room, reached through Delphinus
+index.html           the whole portfolio
+css/deniz.css        its styles
+js/deniz/ana.js      language, scrolling, project slider, start-up
+js/deniz/sahne.js    the Three.js scene, camera path and render passes
+js/deniz/cizim.js    the shaders
+js/deniz/sehir.js    the sunken city, screens and vault door
+js/deniz/yunus.js    the dolphin
+assets/deniz/        project screenshots
+vendor/              Three.js, reduced to the classes in use
+kenar/               Harâbât: a ruined basalt arcade (index) and a well you fall down as you read (sevda), drawn by js/harabat.js, js/kenar.js and css/kenar.css
+yazilar/             writing, not linked until there is an essay
+404.html             shares css/site.css, js/app.js and js/scene.js with yazilar/
+hakkinda.html        old address, forwards to the About section
+isler.html           old address, forwards to Projects
 ```
 
 ## Run it
@@ -32,8 +40,4 @@ No build step. Any static server in this folder is enough.
 npx http-server . -p 8080 -c-1
 ```
 
-Then open `http://127.0.0.1:8080`.
-
-## Stack
-
-Plain HTML, one stylesheet, one canvas script. Hosted on GitHub Pages. The domain is set in `CNAME`.
+Hosted on GitHub Pages. The domain is set in `CNAME`.
