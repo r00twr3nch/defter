@@ -1,5 +1,5 @@
-import { createSea, HOLD } from "./sahne.js?v=20";
-import { smooth as curve } from "./yunus.js?v=20";
+import { createSea, HOLD } from "./sahne.js?v=22";
+import { smooth as curve } from "./yunus.js?v=22";
 
 const root = document.documentElement;
 const loader = window.yukle;
