@@ -62,18 +62,18 @@
       return { paint, light, done, fail, file: (link) => { files.add(link.href); light(Math.min(3, files.size)); }, started: () => { clearTimeout(guard); light(3); } };
     })();
   </script>
-  <link rel="modulepreload" href="/js/deniz/cizim.js?v=20" onload="yukle.file(this)">
-  <link rel="modulepreload" href="/js/deniz/sahne.js?v=20" onload="yukle.file(this)">
+  <link rel="modulepreload" href="/js/deniz/cizim.js?v=22" onload="yukle.file(this)">
+  <link rel="modulepreload" href="/js/deniz/sahne.js?v=22" onload="yukle.file(this)">
   <link rel="modulepreload" href="/vendor/three.deniz.min.js" onload="yukle.file(this)">
-  <link rel="modulepreload" href="/js/deniz/sehir.js?v=20">
-  <link rel="modulepreload" href="/js/deniz/yunus.js?v=20">
+  <link rel="modulepreload" href="/js/deniz/sehir.js?v=22">
+  <link rel="modulepreload" href="/js/deniz/yunus.js?v=22">
 </head>
 <body>
 <div class="yukle" role="status" aria-label="Yükleniyor">
   <svg viewBox="8 6 45 53" aria-hidden="true"><path pathLength="1" d="M50 56L36 25 29 12 11 9 20 20 36 25"/><circle cx="50" cy="56" r="1.3"/><circle cx="36" cy="25" r="1.5"/><circle cx="29" cy="12" r="1.3"/><circle cx="11" cy="9" r="1.7"/><circle cx="20" cy="20" r="1.5"/></svg>
 </div>
 <script>yukle.paint();</script>
-<link rel="stylesheet" href="/css/deniz.css?v=20">
+<link rel="stylesheet" href="/css/deniz.css?v=22">
 <a class="atla" href="#projeler" data-en="Skip to projects">Projelere geç</a>
 <canvas id="deniz" aria-hidden="true"></canvas>
 <a class="kapi" href="/kenar/" aria-label="Harâbât" draggable="false"><span>Harâbât</span></a>
@@ -90,94 +90,119 @@
 <main class="film">
   <div class="soz bas" data-an="0 0.4">
     <h1><span>Yunus Emre</span><span>Durak</span></h1>
-    <p data-en="Software engineer. Writes code that works, then tries to break it.">Yazılım mühendisi. Çalışan kod yazar, sonra onu kırmaya çalışır.</p>
+    <p data-en="I’m a software engineer working on back ends, AI and security.">Yazılım mühendisiyim. Backend, yapay zekâ ve güvenlik üzerine çalışıyorum.</p>
   </div>
-  <p class="soz dize" data-an="0.4 0.56" data-en="Not every dolphin is of the earth.">Her yunus yeryüzünde değildir.</p>
-  <h2 class="soz dip" id="hakkinda" data-yer="hakkinda" data-p="0.9" data-an="0.76 1.13" data-en="You don’t learn a system from its surface.">Bir sistem yüzeyinden anlaşılmaz.</h2>
+  <p class="soz dize" data-an="0.4 0.56" data-en="What you see on screen is the surface.">Ekranda gördüğün, işin yüzeyi.</p>
+  <h2 class="soz dip" id="hakkinda" data-yer="hakkinda" data-p="0.9" data-an="0.76 1.13" data-en="The real work is in the layers below.">Asıl iş alttaki katmanlarda.</h2>
   <div class="soz kur" data-an="1.17 1.42">
-    <p class="dev" data-en="Build.">Kur.</p>
-    <p data-en="Piece by piece, until it runs.">Parça parça, çalışana kadar.</p>
+    <p class="dev" data-en="API.">API.</p>
+    <p data-en="The connection drops and the request comes in twice. The customer should still pay once.">Bağlantı kopar, istek ikinci kez gelir. Para yine bir kez çekilmeli.</p>
   </div>
   <div class="soz boz" data-an="1.42 1.68">
-    <p class="dev" data-en="Break.">Boz.</p>
-    <p data-en="Until you see where it cracks.">Nereden çatladığını görene kadar.</p>
+    <p class="dev" data-en="LLM.">LLM.</p>
+    <p data-en="An answer that reads well isn’t enough. I check it against its source and measure how often it’s right.">Cevabın düzgün görünmesi yetmez. Kaynağıyla karşılaştırır, doğruluğunu ölçerim.</p>
   </div>
   <div class="soz bilgi" data-an="1.7 2.06">
-    <p class="iri" data-en="I do both.">Ben ikisini de yapıyorum.</p>
-    <p data-en="I write in Java, C, C++, C# and TypeScript. On the back end I work with .NET, Node.js, PostgreSQL and MongoDB; in AI, with RAG, prompt design and model evaluation.">Java, C, C++, C# ve TypeScript yazıyorum. Arka tarafta .NET, Node.js, PostgreSQL ve MongoDB, yapay zekâda RAG, prompt tasarımı ve model değerlendirmeyle çalışıyorum.</p>
+    <p class="iri" data-en="Before I write it, I work out where it will break.">Yazmadan önce nerede bozulacağını düşünürüm.</p>
+    <p data-en="I write APIs in .NET and Node.js and keep the data in PostgreSQL, SQL Server or MongoDB. In AI I work on RAG, prompt design and model evaluation. Besides C# and TypeScript, I use Java, C and C++.">API’leri .NET ve Node.js ile yazıyor, veriyi PostgreSQL, SQL Server ya da MongoDB’de tutuyorum. Yapay zekâda RAG, prompt tasarımı ve model değerlendirme yapıyorum. C# ve TypeScript’in yanında Java, C ve C++ da kullanıyorum.</p>
   </div>
   <div class="soz bilgi okul" data-an="2.08 2.42">
-    <p class="iri" data-en="Yaşar University, Software Engineering, 2026.">Yaşar Üniversitesi, Yazılım Mühendisliği, 2026.</p>
-    <p data-en="The program was taught in English; before that, Vali Aydın Arslan Science High School. Native Turkish, advanced English, basic German.">Bölümüm İngilizceydi, öncesi Vali Aydın Arslan Fen Lisesi. Ana dilim Türkçe, İngilizcem ileri, Almancam temel düzeyde.</p>
+    <p class="iri" data-en="I graduated in Software Engineering from Yaşar University in 2026.">Yaşar Üniversitesi Yazılım Mühendisliği’nden 2026’da mezun oldum.</p>
+    <p data-en="Three of us built Synapsis, our graduation project, which is coming up next. I studied in English and speak it at an advanced level, along with native Turkish and basic German.">Bitirme projemiz Synapsis’i üç kişi yaptık, birazdan göreceksin. Bölümüm İngilizceydi; İngilizcem ileri, Almancam temel düzeyde.</p>
   </div>
 
   <section class="soz projeler" id="projeler" data-yer="projeler" data-p="2.85" data-an="2.5 3.32" aria-labelledby="projeler-ad">
     <h2 id="projeler-ad" class="gizli" data-en="Projects">Projeler</h2>
     <div class="kartlar">
       <article class="kart">
+        <img src="/assets/deniz/everybyte.webp" width="1280" height="800" alt="everybyte’ın açılış ekranı: klavyeden sayfaya uzanan yedi katman" loading="lazy">
+        <h3>everybyte</h3>
+        <p class="ozet" data-en="Every byte that moves after you press Enter.">Enter’a bastıktan sonra geçen her bayt.</p>
+        <p class="anlat" data-en="It records a real page load and plays it back step by step, from the key press to the pixels. The DNS, TLS 1.3 and HTTP client is written from scratch, and pointing at any byte tells you what it’s for.">Gerçek bir sayfa yüklemesini kaydeder, tuşa basıştan ekrandaki piksele kadar adım adım oynatır. DNS, TLS 1.3 ve HTTP istemcisi sıfırdan yazıldı; bir bayta dokununca ne işe yaradığını söyler.</p>
+        <p class="arac">JavaScript, Node.js, WebCrypto</p>
+        <div class="isler">
+          <a class="dugme" href="https://r00twr3nch.github.io/everybyte/" target="_blank" rel="noopener" data-en="Open everybyte">everybyte’ı aç</a>
+          <a class="bag" href="https://github.com/r00twr3nch/everybyte" target="_blank" rel="noopener" data-en="View code on GitHub">Kodu GitHub’da gör</a>
+        </div>
+      </article>
+      <article class="kart">
         <img src="/assets/deniz/synapsis.webp" width="1280" height="800" alt="Synapsis’in karşılama ekranı" loading="lazy">
         <h3>Synapsis</h3>
-        <p class="ozet" data-en="Your classes, notes and plans in one brain.">Dersin, notun ve planın tek beyinde.</p>
-        <p class="anlat" data-en="Schedule, tasks, notes and an AI study assistant in one place. My graduation project with two teammates; I built the frontend architecture, dashboard, calendar, assistant UI and whiteboard.">Ders programı, görevler, notlar ve yapay zekâ çalışma asistanı aynı yerde. İki takım arkadaşımla yaptığım bitirme projesi. Frontend mimarisi, panel, takvim, asistan arayüzü ve beyaz tahta bana ait.</p>
+        <p class="ozet" data-en="Classes, notes and exams in one workspace.">Dersler, notlar ve sınavlar tek çalışma alanında.</p>
+        <p class="anlat" data-en="Its assistant answers within the course you pick and cites its sources. In our three-person graduation project I built the frontend architecture, dashboard, calendar, assistant UI and whiteboard.">Asistanı seçtiğin ders üzerinden cevap verir ve kaynağını gösterir. Üç kişilik bitirme projemizde frontend mimarisi, panel, takvim, asistan arayüzü ve beyaz tahta bendeydi.</p>
         <p class="arac">Next.js, Node.js, PostgreSQL</p>
         <div class="isler">
-        <a class="dugme" href="https://github.com/Synapsis-Bitirme-Projesi/Synapsis" target="_blank" rel="noopener" data-en="View code on GitHub">Kodu GitHub’da gör</a>
+          <a class="dugme" href="https://github.com/Synapsis-Bitirme-Projesi/Synapsis" target="_blank" rel="noopener" data-en="View code on GitHub">Kodu GitHub’da gör</a>
+        </div>
+      </article>
+      <article class="kart">
+        <img src="/assets/deniz/gok.webp" width="1280" height="800" alt="O Anın Göğü’nde Ay’a ilk adım anının gökyüzü posteri" loading="lazy">
+        <h3>O Anın Göğü</h3>
+        <p class="ozet" data-en="The sky of a moment you choose, ready to print.">Seçtiğin anın gökyüzü, baskıya hazır.</p>
+        <p class="anlat" data-en="Enter a date and a place, and 5,044 stars, the Moon and five planets are computed for that moment and drawn as a poster. It exports vector PDF and 300 dpi PNG. There is no server, so what you enter stays in your browser.">Tarihi ve yeri girersin; 5.044 yıldız, Ay ve beş gezegen o ana göre hesaplanıp postere dönüşür. Vektör PDF ve 300 dpi PNG verir. Sunucusu yok, girdiklerin tarayıcıda kalır.</p>
+        <p class="arac">TypeScript, Astronomy Engine, PDF</p>
+        <div class="isler">
+          <a class="dugme" href="https://r00twr3nch.github.io/o-anin-gogu/" target="_blank" rel="noopener" data-en="Draw your own sky">Kendi göğünü çiz</a>
+          <a class="bag" href="https://github.com/r00twr3nch/o-anin-gogu" target="_blank" rel="noopener" data-en="View code on GitHub">Kodu GitHub’da gör</a>
+        </div>
+      </article>
+      <article class="kart">
+        <img src="/assets/deniz/boran.webp" width="1280" height="800" alt="Boran’da güvercin sürüsüyle Hevsel Bahçeleri üstünde uçuş" loading="lazy">
+        <h3>Boran</h3>
+        <p class="ozet" data-en="You are a pigeon in 1960s Diyarbakır.">1960’ların Diyarbakır’ında bir güvercinsin.</p>
+        <p class="anlat" data-en="You fly over the city walls, the rooftops and the Tigris to gather the verses of a forgotten song. It’s a 3D game that runs in the browser, phones included, and its seven chapters take about half an hour.">Unutulan bir türkünün kıtalarını toplamak için surların, damların ve Dicle’nin üstünden uçarsın. Tarayıcıda açılan üç boyutlu bir oyun; yedi bölümü yaklaşık yarım saat sürer, telefonda da oynanır.</p>
+        <p class="arac">TypeScript, Three.js, WebGL</p>
+        <div class="isler">
+          <a class="dugme" href="https://r00twr3nch.github.io/boran/" target="_blank" rel="noopener" data-en="Play Boran">Boran’ı oyna</a>
+          <a class="bag" href="https://github.com/r00twr3nch/boran" target="_blank" rel="noopener" data-en="View code on GitHub">Kodu GitHub’da gör</a>
         </div>
       </article>
       <article class="kart">
         <img src="/assets/deniz/buzdoku.webp" width="1280" height="800" alt="Buzdoku’da kolay bir oyun" loading="lazy">
         <h3>Buzdoku</h3>
-        <p class="ozet" data-en="Finish the row before your digits melt.">Rakamların erimeden satırı bitir.</p>
-        <p class="anlat" data-en="Sudoku on ice. It is a single HTML file and plays straight in the browser.">Buz üstünde sudoku. Tek bir HTML dosyasından ibaret, tarayıcıda hemen oynanır.</p>
+        <p class="ozet" data-en="Close the row before your digits melt.">Rakamların erimeden satırı kapat.</p>
+        <p class="anlat" data-en="A correct digit turns to ice and melts unless you close its row, column or block in time. Classic, ice and spiral sudoku, all in one HTML file.">Doğru rakam buz olur; süre dolmadan satırı, sütunu ya da bloğu kapatamazsan erir. Klasik, buzlu ve spiral sudoku tek bir HTML dosyasında.</p>
         <p class="arac">HTML, CSS, JavaScript</p>
         <div class="isler">
-        <a class="dugme" href="https://r00twr3nch.github.io/buzdoku/" target="_blank" rel="noopener" data-en="Play Buzdoku">Buzdoku’yu oyna</a>
-        <a class="bag" href="https://github.com/r00twr3nch/buzdoku" target="_blank" rel="noopener" data-en="View code on GitHub">Kodu GitHub’da gör</a>
+          <a class="dugme" href="https://r00twr3nch.github.io/buzdoku/" target="_blank" rel="noopener" data-en="Play Buzdoku">Buzdoku’yu oyna</a>
+          <a class="bag" href="https://github.com/r00twr3nch/buzdoku" target="_blank" rel="noopener" data-en="View code on GitHub">Kodu GitHub’da gör</a>
         </div>
       </article>
       <article class="kart">
-        <img src="/assets/deniz/sinyal.webp" width="1280" height="800" alt="Sinyal’in giriş ekranı" loading="lazy">
-        <h3>Sinyal</h3>
-        <p class="ozet" data-en="One of you has a secret task.">Aranızdan birinin gizli bir görevi var.</p>
-        <p class="anlat" data-en="A real-time party game. A room opens, roles stay hidden, and nobody shows a hand until the round ends.">Gerçek zamanlı parti oyunu. Oda açılır, roller gizlenir, tur bitene kadar kimse elini göstermez.</p>
-        <p class="arac">TypeScript, React, Socket.IO</p>
-        <div class="isler">
-        <a class="dugme" href="https://r00twr3nch.github.io/sinyal/" target="_blank" rel="noopener" data-en="Play Sinyal">Sinyal’i oyna</a>
-        <a class="bag" href="https://github.com/r00twr3nch/sinyal" target="_blank" rel="noopener" data-en="View code on GitHub">Kodu GitHub’da gör</a>
-        </div>
-      </article>
-      <article class="kart">
-        <img src="/assets/deniz/kiraathane.webp" width="1280" height="800" alt="Kıraathane’nin oyun ve market ekranları" loading="lazy">
-        <h3>Kıraathane Tactics</h3>
-        <p class="ozet" data-en="A five by five table, three and a half minutes.">Beşe beş masa, üç buçuk dakika.</p>
-        <p class="anlat" data-en="A turn-based tile game set on a coffeehouse table.">Kahvehane masasında geçen, sıra tabanlı bir taş oyunu.</p>
-        <p class="arac">C#, .NET 10</p>
-        <div class="isler">
-        <a class="dugme" href="https://github.com/r00twr3nch/kiraathane-tactics" target="_blank" rel="noopener" data-en="View code on GitHub">Kodu GitHub’da gör</a>
-        </div>
+        <img src="/assets/deniz/yakinda.webp" width="1280" height="800" alt="dekont, hakem ve nobet’in çizimleri" loading="lazy">
+        <h3 data-en="Coming soon">Yakında yayında</h3>
+        <p class="ozet" data-en="The designs are written. The code is next.">Tasarımları yazıldı, sırada kodları var.</p>
+        <ul class="siradaki">
+          <li><a class="bag" href="https://github.com/r00twr3nch/dekont" target="_blank" rel="noopener">dekont</a> <span data-en="Sends your payment webhook duplicate, reordered and tampered events, then checks that the order is still right.">Ödeme webhook’una aynı bildirimi iki kez, ters sırayla ve tutarı değiştirilmiş yollar; siparişin doğru kaldığına bakar.</span></li>
+          <li><a class="bag" href="https://github.com/r00twr3nch/hakem" target="_blank" rel="noopener">hakem</a> <span data-en="Measures with blind comparisons whether a prompt, model or RAG change really made the answers better.">Prompt, model ya da RAG değişikliği cevapları gerçekten iyileştirdi mi, kör karşılaştırmayla ölçer.</span></li>
+          <li><a class="bag" href="https://github.com/r00twr3nch/nobet" target="_blank" rel="noopener">nobet</a> <span data-en="A job queue for .NET on PostgreSQL. If the process dies halfway, the job survives.">.NET için PostgreSQL üstünde iş kuyruğu. Süreç yarıda ölse de iş kaybolmaz.</span></li>
+        </ul>
       </article>
     </div>
     <div class="secim">
       <button class="adim" type="button" aria-label="Önceki proje" data-en-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
       <div class="adlar">
+        <button class="sec" type="button">everybyte</button>
         <button class="sec" type="button">Synapsis</button>
+        <button class="sec" type="button">O Anın Göğü</button>
+        <button class="sec" type="button">Boran</button>
         <button class="sec" type="button">Buzdoku</button>
-        <button class="sec" type="button">Sinyal</button>
-        <button class="sec" type="button">Kıraathane Tactics</button>
+        <button class="sec" type="button" data-en="Coming soon">Yakında</button>
       </div>
       <button class="adim" type="button" aria-label="Sonraki proje" data-en-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
     </div>
   </section>
 
-  <h2 class="soz dip kilit" id="guvenlik" data-an="3.8 4.32" data-en="Nobody knows a door like the one who forced it.">Kapıyı en iyi, onu zorlayan tanır.</h2>
+  <h2 class="soz dip kilit" id="guvenlik" data-an="3.8 4.32" data-en="I don’t call a door solid until I’ve tried to force it.">Zorlamadığım kapıya sağlam demem.</h2>
   <div class="soz bilgi guven" data-yer="guvenlik" data-p="4.74" data-an="4.34 4.9">
-    <p class="iri" data-en="In 2020 I was hunting for holes in other people’s plugins and payment flows.">2020’de başkalarının eklentilerinde ve ödeme akışlarında açık arıyordum.</p>
-    <p data-en="I look at the back ends I write today the same way: pentesting, reverse engineering, SIEM, threat modeling, DevSecOps, Linux and networks.">Bugün kendi yazdığım backend’e de aynı gözle bakıyorum: pentest, tersine mühendislik, SIEM, tehdit modelleme, DevSecOps, Linux ve ağ.</p>
+    <p class="iri" data-en="I got into security in 2020, looking for holes in plugins and payment flows.">Güvenliğe 2020’de, eklentilerde ve ödeme akışlarında açık arayarak başladım.</p>
+    <p data-en="I ask my own APIs the same questions. Can you read someone else’s record? Does the same payment go through twice? Is the signature really checked? Pentesting, reverse engineering, threat modeling and SIEM help me answer them.">Kendi API’me de aynı soruları soruyorum. Başkasının kaydı çekilebiliyor mu? Aynı ödeme iki kez geçiyor mu? İmza gerçekten doğrulanıyor mu? Pentest, tersine mühendislik, tehdit modelleme ve SIEM bu işin araçları.</p>
     <div class="isler"><a class="dugme" href="https://tryhackme.com/p/wr3nchh" target="_blank" rel="noopener" data-en="View my TryHackMe profile">TryHackMe profilime bak</a></div>
   </div>
 
   <section class="soz iletisim" id="iletisim" data-yer="iletisim" data-p="6" data-an="5.86 6">
-    <h2 data-en="Got something to build, or to break?">Kuracak ya da kıracak bir şeyin mi var?</h2>
+    <h2 data-en="Tell me about the system you’re working on.">Üzerinde çalıştığın sistemi anlat.</h2>
+    <p data-en="For back-end, AI and security work, email me.">Backend, yapay zekâ ve güvenlik işleri için bana yazabilirsin.</p>
     <a class="posta" href="mailto:yunusemre.durak@icloud.com">yunusemre.durak@icloud.com</a>
     <div class="isler">
       <a class="bag" href="https://github.com/r00twr3nch" target="_blank" rel="noopener">GitHub</a>
@@ -188,6 +213,6 @@
   </section>
 </main>
 <div class="iz" aria-hidden="true"></div>
-<script type="module" src="/js/deniz/ana.js?v=20" onerror="yukle.fail()"></script>
+<script type="module" src="/js/deniz/ana.js?v=22" onerror="yukle.fail()"></script>
 </body>
 </html>
