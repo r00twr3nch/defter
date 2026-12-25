@@ -61,7 +61,8 @@ h1 span { display: block; white-space: nowrap; }
 .kur { left: var(--edge); bottom: 12svh; }
 .boz { right: var(--edge); bottom: 12svh; text-align: right; }
 .dev { font-size: clamp(6rem, 19vw, 21rem); font-weight: 480; font-stretch: 118%; line-height: .86; letter-spacing: -.055em; margin: 0 0 1.5rem -.05em; }
-.kur p:last-child, .boz p:last-child { font-size: clamp(1.15rem, 1.6vw, 1.55rem); color: var(--soft); }
+.kur p:last-child, .boz p:last-child { font-size: clamp(1.15rem, 1.6vw, 1.55rem); line-height: 1.4; color: #ccd5e6; max-width: 34ch; text-wrap: balance; }
+.boz p:last-child { margin-left: auto; }
 .bilgi { left: var(--edge); bottom: 11svh; width: min(35rem, 100vw - 2 * var(--edge)); }
 .iri { font-size: clamp(1.75rem, 3vw, 3.1rem); font-weight: 420; font-stretch: 108%; line-height: 1.1; letter-spacing: -.03em; margin-bottom: 1.1rem; text-wrap: balance; }
 .bilgi p:not(.iri) { color: #ccd5e6; max-width: 56ch; line-height: 1.6; }
@@ -81,6 +82,8 @@ h1 span { display: block; white-space: nowrap; }
 .kart h3 { margin: 0; font-size: clamp(2.3rem, 4vw, 4.3rem); font-weight: 440; font-stretch: 112%; line-height: 1; letter-spacing: -.04em; }
 .ozet { margin-top: .9rem; font-size: 1.25rem; line-height: 1.35; }
 .anlat { margin-top: .8rem; color: #ccd5e6; line-height: 1.55; }
+.siradaki { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .7rem; color: #ccd5e6; line-height: 1.45; }
+.siradaki .bag { display: block; width: max-content; font-size: 1.25rem; line-height: 1.5; color: var(--gold); }
 .arac { margin-top: .8rem; color: var(--gold); }
 .secim { display: flex; align-items: center; gap: .5rem; margin: 1.8rem 0 0 -.8rem; width: max-content; }
 .adlar { display: flex; gap: .3rem; }
@@ -95,6 +98,7 @@ h1 span { display: block; white-space: nowrap; }
 .iletisim { right: calc(var(--edge) + 1.5rem); bottom: 9svh; width: min(36rem, 46vw); }
 .canli .iletisim { z-index: 4; }
 .iletisim h2 { font-size: clamp(2.1rem, 4.2vw, 4.6rem); font-weight: 430; font-stretch: 110%; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
+.iletisim h2 + p { margin-top: 1.2rem; font-size: 1.15rem; color: #ccd5e6; }
 .posta { display: inline-block; margin-top: 1.4rem; font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 44px; color: var(--gold); text-underline-offset: .3em; text-decoration-thickness: 1px; }
 .iletisim .isler { margin-top: .5rem; }
 .canli .iz { transition: opacity .4s; }
@@ -111,11 +115,13 @@ h1 span { display: block; white-space: nowrap; }
 @media (max-aspect-ratio: 1/1) {
   h1 { font-size: clamp(2.6rem, 14vw, 8rem); }
   .bas { bottom: 9svh; }
-  .dize { top: 13svh; }
+  .dize { top: max(13svh, 7.4rem); }
   .dip { bottom: 9svh; font-size: clamp(2.2rem, 10.5vw, 5rem); }
   .canli .projeler { width: auto; right: var(--edge); bottom: 3svh; }
   .kart .anlat { font-size: 1rem; line-height: 1.45; }
   .kart .isler { margin-top: .9rem; }
+  .canli .ozet:has(+ .siradaki) { display: none; }
+  .siradaki { gap: .5rem; margin-top: .8rem; line-height: 1.4; }
   .secim { width: auto; margin: .8rem -.7rem 0; justify-content: space-between; }
   .adlar { flex: 1; justify-content: center; }
   .sec:not([aria-current]) { display: none; }
@@ -128,11 +134,18 @@ h1 span { display: block; white-space: nowrap; }
   .ust nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: .5rem; opacity: 0; visibility: hidden; transition: opacity .4s; }
   .yolda .ust nav, .sade .ust nav { opacity: 1; visibility: visible; }
 }
+@media (max-aspect-ratio: 1/1) and (max-height: 45rem) {
+  .canli .anlat { display: none; }
+  .canli .kart h3 { font-size: 2.1rem; }
+  .canli .siradaki { gap: .35rem; margin-top: .5rem; font-size: .95rem; line-height: 1.32; }
+}
 @media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
   .bas p { margin-top: .6rem; }
   .ust { padding-block: .6rem; }
   .canli .projeler { width: 44vw; bottom: 3svh; }
   .kart .anlat { display: none; }
+  .canli .siradaki span { display: none; }
+  .siradaki { gap: .2rem; margin-top: .6rem; }
   .kart h3 { font-size: 2.1rem; }
   .ozet { font-size: 1.05rem; margin-top: .4rem; }
   .arac { margin-top: .3rem; }

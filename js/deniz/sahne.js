@@ -2,9 +2,9 @@ import {
   BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, DepthTexture, DoubleSide, HalfFloatType, LinearFilter, Matrix4, Mesh, NearestFilter, NoBlending,
   NormalBlending, OrthographicCamera, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, UnsignedIntType, Vector2, Vector3, WebGLRenderTarget, WebGLRenderer
 } from "../../vendor/three.deniz.min.js";
-import { dolphin, smooth } from "./yunus.js?v=20";
-import * as cizim from "./cizim.js?v=20";
-import { barrier, city, DOOR, ground, leaf } from "./sehir.js?v=20";
+import { dolphin, smooth } from "./yunus.js?v=22";
+import * as cizim from "./cizim.js?v=22";
+import { barrier, city, DOOR, ground, leaf } from "./sehir.js?v=22";
 
 const SIZE = 3.1;
 const { NODES, LINKS } = cizim;
@@ -23,14 +23,16 @@ const random = (seed) => () => {
 
 const HEIGHT = 2.35;
 const HALF = 4.1;
-const FAR = new Vector3(178, 0, -27);
+const GAP = 14;
+const COUNT = 6;
+const MORE = (COUNT - 4) * GAP;
+const FAR = new Vector3(178 + MORE, 0, -27);
 const STREET = -27;
 const DEEP = -13;
-const GATE = 134;
-const GAP = 14;
+const GATE = 134 + MORE;
 const FIRST = 66;
 const VIEW = [10.4, 6.5];
-const VIEWS = [0, 1, 2, 3].map((i) => [FIRST + i * GAP, -9.4, STREET - 5, ...VIEW]);
+const VIEWS = Array.from({ length: COUNT }, (_, i) => [FIRST + i * GAP, -9.4, STREET - 5, ...VIEW]);
 const arc = (from) => Array.from({ length: 17 }, (_, i) => {
   const x = -HALF + (i / 16) * HALF * 2;
   return new Vector3(x, HEIGHT * (1 - (x * x) / (HALF * HALF)), 0).add(from);
@@ -40,7 +42,7 @@ const route = new CatmullRomCurve3([
   new Vector3(-9.5, -7.2, 1.2), new Vector3(-7.4, -4.6, 0.5), new Vector3(-5.6, -1.95, 0.1), ...leap,
   new Vector3(5.6, -1.95, -0.1), new Vector3(7.5, -3.9, -0.4), new Vector3(10.2, -5.5, -1.2), new Vector3(13.8, -6.5, -2.6), new Vector3(18, -7.2, -4.8),
   new Vector3(22.6, -8, -8), new Vector3(27.4, -8.9, -12.2), new Vector3(33, -10.1, -17.2), new Vector3(40, -11.5, -22.2), new Vector3(48, -12.6, -25.7),
-  ...[56, 64, 76, 88, 100, 112, 124, 134, 142].map((x) => new Vector3(x, DEEP, STREET)), new Vector3(150, -12.2, STREET), new Vector3(158, -10.4, STREET), new Vector3(FAR.x - 12.5, -8.6, STREET),
+  ...[56, 64, ...Array.from({ length: Math.round((GATE - 76) / 12) }, (_, i) => 76 + i * 12), GATE, GATE + 8].map((x) => new Vector3(x, DEEP, STREET)), new Vector3(GATE + 16, -12.2, STREET), new Vector3(GATE + 24, -10.4, STREET), new Vector3(FAR.x - 12.5, -8.6, STREET),
   new Vector3(FAR.x - 7.9, -4.9, STREET), new Vector3(FAR.x - 5.6, -1.95, STREET), ...arc(FAR), new Vector3(FAR.x + 5.6, -1.95, STREET), new Vector3(FAR.x + 9, -5, STREET)
 ], false, "centripetal");
 route.arcLengthDivisions = 5000;
@@ -62,7 +64,7 @@ const BACK = meet(HALF);
 const [OUT2, PEAK2, BACK2] = [-HALF, 0, HALF].map((x) => meet(FAR.x + x));
 
 export const HOLD = 0.3;
-const travel = smooth([[0, OUT - 2.6], [HOLD, PEAK - 0.1], [0.52, BACK + 0.3], [0.66, BACK + 5.4], [0.82, BACK + 13.5], [1, BACK + 24], [1.5, meet(37)], [2.1, meet(51)], [2.6, meet(FIRST)], [3.2, meet(FIRST) + 0.01], [3.75, meet(116)], [4.1, meet(122)], [4.75, meet(126)], [5.05, meet(134)], [5.45, meet(153)], [5.8, OUT2 + 0.2], [6, PEAK2 - 0.1], [6.2, PEAK2 - 0.05]]);
+const travel = smooth([[0, OUT - 2.6], [HOLD, PEAK - 0.1], [0.52, BACK + 0.3], [0.66, BACK + 5.4], [0.82, BACK + 13.5], [1, BACK + 24], [1.5, meet(37)], [2.1, meet(51)], [2.6, meet(FIRST)], [3.2, meet(FIRST) + 0.01], [3.75, meet(GATE - 18)], [4.1, meet(GATE - 12)], [4.75, meet(GATE - 8)], [5.05, meet(GATE)], [5.45, meet(GATE + 19)], [5.8, OUT2 + 0.2], [6, PEAK2 - 0.1], [6.2, PEAK2 - 0.05]]);
 const murk = smooth([[0, 1], [1, 1], [1.7, 0.56], [2.6, 0.5], [3.3, 0.5], [4, 0.55], [5, 0.6], [5.5, 1], [6, 1]]);
 const shots = {
   wide: [
