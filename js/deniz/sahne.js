@@ -2,9 +2,9 @@ import {
   BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, DepthTexture, DoubleSide, HalfFloatType, LinearFilter, Matrix4, Mesh, NearestFilter, NoBlending,
   NormalBlending, OrthographicCamera, PerspectiveCamera, PlaneGeometry, Points, Scene, ShaderMaterial, UnsignedIntType, Vector2, Vector3, WebGLRenderTarget, WebGLRenderer
 } from "../../vendor/three.deniz.min.js";
-import { dolphin, smooth } from "./yunus.js?v=19";
-import * as cizim from "./cizim.js?v=19";
-import { barrier, city, DOOR, ground, leaf } from "./sehir.js?v=19";
+import { dolphin, smooth } from "./yunus.js?v=20";
+import * as cizim from "./cizim.js?v=20";
+import { barrier, city, DOOR, ground, leaf } from "./sehir.js?v=20";
 
 const SIZE = 3.1;
 const { NODES, LINKS } = cizim;
@@ -559,5 +559,13 @@ export const createSea = (canvas, { onLost, images }) => {
     out.size = (SIZE * 0.5 * camera.projectionMatrix.elements[5] * height * 0.5) / Math.max(0.5, b.subVectors(middle, camera.position).dot(front));
     return out;
   };
-  return { draw, where };
+  const ready = () => {
+    renderer.setRenderTarget(raw);
+    const jobs = [world, glow].map((scene) => renderer.compileAsync(scene, camera));
+    renderer.setRenderTarget(twin);
+    jobs.push(renderer.compileAsync(mirrored, camera));
+    renderer.setRenderTarget(null);
+    return Promise.all(jobs);
+  };
+  return { draw, where, ready };
 };
