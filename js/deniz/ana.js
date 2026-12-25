@@ -1,7 +1,9 @@
-import { createSea, HOLD } from "./sahne.js?v=19";
-import { smooth as curve } from "./yunus.js?v=19";
+import { createSea, HOLD } from "./sahne.js?v=20";
+import { smooth as curve } from "./yunus.js?v=20";
 
 const root = document.documentElement;
+const loader = window.yukle;
+loader.started();
 const canvas = document.getElementById("deniz");
 const door = document.querySelector(".kapi");
 const film = document.querySelector(".film");
@@ -78,9 +80,11 @@ const plain = (still) => {
   root.classList.add("sade");
   door.style.cssText = "";
   lines.forEach(({ el }) => { el.style.cssText = ""; });
+  loader.done();
 };
 
 const start = () => {
+  if (root.classList.contains("sade")) return plain();
   let sea;
   try {
     sea = createSea(canvas, { onLost: plain, images: cards.map((card) => card.querySelector("img").getAttribute("src")) });
@@ -230,6 +234,17 @@ const start = () => {
     root.classList.toggle("yolda", place * SPAN > 40);
   };
   document.addEventListener("visibilitychange", () => { last = 0; });
-  requestAnimationFrame(frame);
+  loader.light(4);
+  const letters = Promise.all([document.fonts.load("440 1em Archivo", "Yunus"), document.fonts.load("440 1em Archivo", "ğş")]);
+  const limit = new Promise((resolve) => setTimeout(resolve, 6000));
+  Promise.race([Promise.allSettled([sea.ready(), letters]), limit]).then(() => {
+    if (root.classList.contains("sade")) return;
+    loader.light(5);
+    sea.draw(reel(place * SPAN) - (opening ? 0 : HOLD), 0, { idle: opening ? 0 : 1, held: 0, speed: 0, slide: 0, turn: 0, drift: 0, wake: opening ? 1 : 0, open: 0, shade: opening ? 0 : 1 });
+    setTimeout(() => {
+      loader.done();
+      requestAnimationFrame(frame);
+    }, 450);
+  });
 };
-start();
+setTimeout(start, 30);
