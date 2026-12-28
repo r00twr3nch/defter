@@ -1,34 +1,33 @@
 # defter
 
-The personal site of Yunus Emre Durak. A résumé told as a dive through a night sea.
+The personal site of Yunus Emre Durak.
 
 **[yunusemredurak.com.tr](https://yunusemredurak.com.tr)**
 
 ## How it works
 
-Scrolling plays one continuous shot. A dolphin leaps under the stars, dives through falling code into a sunken city, passes the projects on giant screens (swipe sideways), swims through a vault door as it unlocks, and leaps back out to the stars. It carries the constellation Delphinus and it is a door at any moment. Open it and you are in Harâbât, a quieter literary room that is not listed in the navigation.
+One ray-marched WebGL2 shader fills the background. It opens on a black hole, turns into a different object in every section (star, ringed planet, spiral galaxy, pulsar, Earth, wormhole) and collapses back into a black hole at the end.
 
-- Camera, dolphin and text all follow one spring-smoothed playhead, so stopping glides to rest.
-- Each line of text has its own moment and place, set in `data-an`.
-- Without WebGL, or with reduced motion turned on, a plain version of the page is shown.
+- Every object is a set of numbers for the same shader, so scrolling blends one into the next. The sets and camera positions are at `views` in `ufuk/ufuk.js`.
+- Around the black hole, light paths are bent step by step. The stars behind it are real, 5,044 of them.
+- Resolution drops by itself on slower graphics cards.
+- With reduced motion turned on the scene stays still. Without WebGL2 the page works as plain text and images.
 - Turkish and English, switched in place.
 
 ## Files
 
 ```
-index.html           the whole portfolio
-css/deniz.css        its styles
-js/deniz/ana.js      language, scrolling, project slider, start-up
-js/deniz/sahne.js    the Three.js scene, camera path and render passes
-js/deniz/cizim.js    the shaders
-js/deniz/sehir.js    the sunken city, screens and vault door
-js/deniz/yunus.js    the dolphin
+index.html           the whole page
+ufuk/ufuk.js         language, scrolling, project slider, scene
+ufuk/golge.js        the shader
+ufuk/ufuk.css        styles
+ufuk/album/          photos, listed in album.json; the section stays hidden while the list is empty
+ufuk/lisanslar/      licences of the fonts and star data
 assets/deniz/        project screenshots
-vendor/              Three.js, reduced to the classes in use
-kenar/               Harâbât: a ruined basalt arcade (index) and a well you fall down as you read (sevda), drawn by js/harabat.js, js/kenar.js and css/kenar.css
-yazilar/             writing, not linked until there is an essay
+kenar/               Harâbât, personal writing
+yazilar/             essays, not linked until there is one
 404.html             shares css/site.css, js/app.js and js/scene.js with yazilar/
-hakkinda.html        old address, forwards to the About section
+hakkinda.html        old address, forwards to the home page
 isler.html           old address, forwards to Projects
 ```
 
