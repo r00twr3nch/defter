@@ -1,4 +1,4 @@
-import { fragment } from "./golge.js?v=10";
+import { finish, fragment } from "./golge.js?v=11";
 
 const root = document.documentElement;
 const canvas = document.getElementById("ufuk");
@@ -264,17 +264,20 @@ const start = () => {
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) || "shader");
     return s;
   };
-  const program = gl.createProgram();
-  gl.attachShader(program, build(gl.VERTEX_SHADER, "#version 300 es\nin vec2 p; out vec2 v; void main() { v = p; gl_Position = vec4(p, 0., 1.); }"));
-  gl.attachShader(program, build(gl.FRAGMENT_SHADER, fragment.replace("STEPS", small ? "90" : "150")));
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
-  gl.useProgram(program);
+  const link = (text) => {
+    const program = gl.createProgram();
+    gl.attachShader(program, build(gl.VERTEX_SHADER, "#version 300 es\nlayout(location = 0) in vec2 p; out vec2 v; void main() { v = p; gl_Position = vec4(p, 0., 1.); }"));
+    gl.attachShader(program, build(gl.FRAGMENT_SHADER, text));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    return { program, at: new Proxy({}, { get: (o, k) => (o[k] ??= gl.getUniformLocation(program, k)) }) };
+  };
+  const { program, at } = link(fragment.replace("STEPS", small ? "100" : "150"));
+  const { program: polish, at: on } = link(finish);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(gl.getAttribLocation(program, "p"));
-  gl.vertexAttribPointer(gl.getAttribLocation(program, "p"), 2, gl.FLOAT, false, 0, 0);
-  const at = new Proxy({}, { get: (o, k) => (o[k] ??= gl.getUniformLocation(program, k)) });
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
   const surface = (unit) => {
     const id = gl.createTexture();
@@ -302,7 +305,7 @@ const start = () => {
 
   const write = () => {
     const c = document.createElement("canvas");
-    const k = Math.min(1.5, 2800 / width);
+    const k = Math.min(Math.max(1.5, Math.min(devicePixelRatio, 3)), 2800 / Math.max(width, height));
     c.width = width * k;
     c.height = height * k;
     const x = c.getContext("2d");
@@ -317,12 +320,52 @@ const start = () => {
     lines.forEach((l, i) => x.fillText(l, pad - size * 0.02, c.height - pad * 1.1 - (lines.length - 1 - i) * size * 0.83));
     nameplate.fill(c);
   };
-  let quality = 1;
+  const levels = small ? [2, 1.7, 1.45, 1.2, 1] : [1.25, 1.05, 0.88, 0.75];
+  let level = small ? 1 : 0;
+  const grid = { w: 2, h: 2, id: gl.createTexture(), frame: gl.createFramebuffer() };
+  gl.activeTexture(gl.TEXTURE3);
+  gl.bindTexture(gl.TEXTURE_2D, grid.id);
+  [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, n]) => gl.texParameteri(gl.TEXTURE_2D, k, n));
   const resize = () => {
-    const ratio = Math.min(devicePixelRatio, small ? 1 : 1.25) * quality;
-    canvas.width = Math.max(2, Math.round(width * ratio));
-    canvas.height = Math.max(2, Math.round(height * ratio));
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    const full = Math.min(devicePixelRatio, small ? 2.5 : 2);
+    const ratio = Math.min(devicePixelRatio, levels[level]);
+    const w = Math.max(2, Math.round(width * full));
+    const h = Math.max(2, Math.round(height * full));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    grid.w = Math.max(2, Math.round(width * ratio));
+    grid.h = Math.max(2, Math.round(height * ratio));
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, grid.id);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, grid.w, grid.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, grid.frame);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, grid.id, 0);
+  };
+  const pace = { sum: 0, count: 0, before: 0, climb: small, hold: false };
+  const watch = (gap) => {
+    if (gap > 0.25) return;
+    pace.sum += gap;
+    if (++pace.count < 45) return;
+    const mean = pace.sum / pace.count;
+    pace.sum = pace.count = 0;
+    if (pace.hold) return;
+    if (pace.before && mean > pace.before * 0.92) {
+      level = Math.max(small ? 1 : 0, level - 1);
+      pace.hold = true;
+      pace.before = 0;
+      resize();
+      return;
+    }
+    pace.before = 0;
+    if (mean > 0.036 && level < levels.length - 1) {
+      pace.before = mean;
+      pace.climb = false;
+      level += 1;
+      resize();
+    } else if (mean < 0.0185 && pace.climb && level > 0) {
+      pace.climb = false;
+      level -= 1;
+      resize();
+    }
   };
   resize();
   write();
@@ -340,7 +383,7 @@ const start = () => {
 
   fetch("/ufuk/yildiz.json").then((r) => r.json()).then((stars) => {
     const c = document.createElement("canvas");
-    c.width = small ? 2048 : 4096;
+    c.width = 4096;
     c.height = c.width / 2;
     const x = c.getContext("2d");
     x.fillStyle = "#000";
@@ -360,18 +403,16 @@ const start = () => {
   let last = 0;
   let clock = 0;
   let begin = calm ? 1 : 0;
-  let slow = 0;
   let y = scrollY;
   let lost = false;
   const draw = (stamp) => {
+    if (last && begin >= 1 && !calm) watch((stamp - last) / 1000);
     const dt = last ? Math.min((stamp - last) / 1000, 0.05) : 0.016;
     last = stamp;
     if (lost) return;
     if (!calm) clock += dt;
     begin = Math.min(1, begin + dt / 2.6);
     const arrive = 1 - (1 - begin) ** 3;
-    if (dt > 0.028) slow += 1; else slow = Math.max(0, slow - 0.5);
-    if (slow > 22 && quality > 0.45) { quality *= 0.82; slow = 0; resize(); }
     y = calm ? scrollY : y + (scrollY - y) * (1 - Math.exp(-dt * 6));
     const soft = 1 - Math.exp(-dt * 3);
     pointer.lx += (pointer.x - pointer.lx) * soft;
@@ -421,11 +462,15 @@ const start = () => {
     const crisp = !swap && visit > 0.995 && dive < 0.01 && films[film.shown].ready;
     if (!calm) shots.forEach((s, i) => s.classList.toggle("acik", crisp && i === film.shown));
     const unit = 2 / height;
-    gl.uniform4f(at.uBox, (box.x + box.w / 2 - width / 2) * unit, 1 - (box.y - y + box.h / 2) * unit, box.w / 2 * unit, box.h / 2 * unit);
-    gl.uniform3f(at.uPull, pull ** 2 * 7 + dive * dive * 4, pull * 1.5 + dive, calm ? 0 : visit > 0 && films[film.shown].ready ? step(0, 0.08, visit) : 0);
+    const boxed = [(box.x + box.w / 2 - width / 2) * unit, 1 - (box.y - y + box.h / 2) * unit, box.w / 2 * unit, box.h / 2 * unit];
+    const pulled = [pull ** 2 * 7 + dive * dive * 4, pull * 1.5 + dive, calm ? 0 : visit > 0 && films[film.shown].ready ? step(0, 0.08, visit) : 0];
     films[film.shown].bind();
+    const dark = arrive * (1 - step(0.86, 1, dive));
 
-    gl.uniform2f(at.uRes, canvas.width, canvas.height);
+    gl.useProgram(program);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, grid.frame);
+    gl.viewport(0, 0, grid.w, grid.h);
+    gl.uniform2f(at.uRes, grid.w, grid.h);
     gl.uniform1f(at.uTime, clock + 30);
     gl.uniform3f(at.uCam, Math.cos(turn) * Math.cos(up) * far, Math.sin(up) * far, Math.sin(turn) * Math.cos(up) * far);
     gl.uniform2f(at.uShift, hole.x, hole.y);
@@ -439,14 +484,31 @@ const start = () => {
     gl.uniform3fv(at.uC, shape.c);
     gl.uniform3fv(at.uK, shape.k);
     gl.uniform3fv(at.uL, shape.l);
-    gl.uniform1f(at.uSuck, 0.028 + Math.sin(clock * 0.6) * 0.006 + (1 - arrive) * 1.4 + drain ** 2 * 5 + dive * dive * 4);
-    gl.uniform1f(at.uSwirl, (1 - arrive) * 0.9 + drain * 0.85 + dive * 1.1);
-    gl.uniform1f(at.uName, calm ? 1 - step(0.02, 0.25, y / height) : 1 - step(0.6, 0.8, y / height));
-    gl.uniform1f(at.uDark, arrive * (1 - step(0.86, 1, dive)));
+    gl.uniform1f(at.uDark, dark);
     gl.uniform1f(at.uHeat, 1 + dive * 0.8);
-    gl.uniform1i(at.uText, 0);
     gl.uniform1i(at.uSky, 1);
-    gl.uniform1i(at.uShot, 2);
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    gl.useProgram(polish);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.bindTexture(gl.TEXTURE_2D, grid.id);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(on.uRes, canvas.width, canvas.height);
+    gl.uniform2f(on.uGrid, grid.w, grid.h);
+    gl.uniform2f(on.uShift, hole.x, hole.y);
+    gl.uniform1f(on.uTime, clock % 60);
+    gl.uniform1f(on.uDark, dark);
+    gl.uniform3fv(on.uB, shape.b);
+    gl.uniform4fv(on.uBox, boxed);
+    gl.uniform3fv(on.uPull, pulled);
+    gl.uniform1f(on.uSuck, 0.028 + Math.sin(clock * 0.6) * 0.006 + (1 - arrive) * 1.4 + drain ** 2 * 5 + dive * dive * 4);
+    gl.uniform1f(on.uSwirl, (1 - arrive) * 0.9 + drain * 0.85 + dive * 1.1);
+    gl.uniform1f(on.uName, calm ? 1 - step(0.02, 0.25, y / height) : 1 - step(0.6, 0.8, y / height));
+    gl.uniform1i(on.uText, 0);
+    gl.uniform1i(on.uShot, 2);
+    gl.uniform1i(on.uScene, 3);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   canvas.addEventListener("webglcontextlost", () => { lost = true; root.classList.add("duz"); shots[film.at].classList.add("acik"); });

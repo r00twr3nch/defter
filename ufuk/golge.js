@@ -1,9 +1,9 @@
 export const fragment = `#version 300 es
 precision highp float;
 in vec2 v; out vec4 o;
-uniform vec2 uRes; uniform float uTime; uniform vec3 uCam; uniform vec2 uShift; uniform float uZoom; uniform float uSuck; uniform float uSwirl; uniform float uName; uniform float uDark; uniform float uHeat; uniform vec4 uBox; uniform vec3 uPull; uniform sampler2D uShot;
+uniform vec2 uRes; uniform float uTime; uniform vec3 uCam; uniform vec2 uShift; uniform float uZoom; uniform float uDark; uniform float uHeat;
 uniform vec4 uForm; uniform vec4 uMore; uniform vec4 uDisc; uniform vec3 uSpan; uniform vec3 uA; uniform vec3 uB; uniform vec3 uC; uniform vec3 uK; uniform vec3 uL;
-uniform sampler2D uText; uniform sampler2D uSky;
+uniform sampler2D uSky;
 float hash(vec3 p) { p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float noise(vec3 x) {
   vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
@@ -120,7 +120,17 @@ void main() {
   vec3 where = vec3(0., 1., 0.);
   vec3 pole = vec3(sin(.62) * cos(uTime * .8), cos(.62), sin(.62) * sin(uTime * .8));
   float jit = hash(vec3(gl_FragCoord.xy, fract(uTime) * 50.));
-  for (int i = 0; i < STEPS; i++) {
+  int steps = STEPS;
+  if (uForm.x < .0005) {
+    float bound = uMore.z > .001 ? 17. : 12.;
+    float b = dot(p, d);
+    where = p - d * b;
+    close = length(where);
+    float cut = bound * bound - close * close;
+    if (cut < 0.) steps = 0;
+    else p += d * max(-b - sqrt(cut), 0.);
+  }
+  for (int i = 0; i < steps; i++) {
     float r2 = dot(p, p);
     float r = sqrt(r2);
     if (r > 24. && dot(p, d) > 0.) break;
@@ -223,31 +233,55 @@ void main() {
     vec3 e = normalize(d);
     vec2 sky = vec2(atan(e.z, e.x) / 6.28318 + .5, asin(clamp(e.y, -1., 1.)) / 3.14159 + .5);
     col += through * textureLod(uSky, sky, 0.).rgb * 1.15;
-    float l = length(s);
-    float ang = uSwirl / (l * l + .05);
-    vec2 t = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * s * (1. + uSuck / (l * l + .015)) + uShift;
-    vec2 uv = t / vec2(uRes.x / uRes.y, 1.) * .5 + .5;
-    if (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) {
-      float ink = texture(uText, uv).a * uName;
-      vec3 lit = mix(vec3(3.4, 3.3, 3.2), vec3(3., 1.15, .5), smoothstep(.95, .3, l) * .75);
-      col = mix(col, lit, ink * through);
-    }
-    if (uPull.z > .001) {
-      float w = uPull.y / (l * l + .05);
-      vec2 b = mat2(cos(w), -sin(w), sin(w), cos(w)) * s * (1. + uPull.x / (l * l + .02)) + uShift;
-      vec2 k = (b - uBox.xy) / uBox.zw * .5 + .5;
-      vec2 near = smoothstep(vec2(0.), vec2(.004), k) * smoothstep(vec2(0.), vec2(.004), 1. - k);
-      float on = near.x * near.y * uPull.z;
-      if (on > .001) {
-        vec3 shot = pow(texture(uShot, k).rgb, vec3(1.136));
-        shot = -log(1. - min(shot, .985)) / 1.25;
-        shot = mix(shot, shot * (uB * 1.5 + .15), clamp(uPull.x * .5, 0., .8));
-        col = mix(col, shot, on * through);
-      }
-    }
   }
   col *= uDark;
   col = 1. - exp(-col * 1.25);
   col += (jit - .5) / 200.;
-  o = vec4(pow(max(col, 0.), vec3(.88)), 1.);
+  o = vec4(pow(max(col, 0.), vec3(.88)), through);
+}`;
+export const finish = `#version 300 es
+precision highp float;
+in vec2 v; out vec4 o;
+uniform vec2 uRes; uniform vec2 uGrid; uniform vec2 uShift; uniform float uTime; uniform float uSuck; uniform float uSwirl; uniform float uName; uniform float uDark; uniform vec3 uB; uniform vec4 uBox; uniform vec3 uPull;
+uniform sampler2D uScene; uniform sampler2D uText; uniform sampler2D uShot;
+vec4 smoothScene(vec2 uv) {
+  vec2 g = uv * uGrid;
+  vec2 c = floor(g - .5) + .5;
+  vec2 f = g - c;
+  vec2 w0 = f * (-.5 + f * (1. - .5 * f));
+  vec2 w1 = 1. + f * f * (-2.5 + 1.5 * f);
+  vec2 w2 = f * (.5 + f * (2. - 1.5 * f));
+  vec2 w3 = f * f * (-.5 + .5 * f);
+  vec2 w = w1 + w2;
+  vec2 a = (c - 1.) / uGrid, b = (c + w2 / w) / uGrid, e = (c + 2.) / uGrid;
+  vec4 r = texture(uScene, b) * w.x * w.y;
+  r += texture(uScene, vec2(b.x, a.y)) * w.x * w0.y + texture(uScene, vec2(b.x, e.y)) * w.x * w3.y;
+  r += texture(uScene, vec2(a.x, b.y)) * w0.x * w.y + texture(uScene, vec2(e.x, b.y)) * w3.x * w.y;
+  float sum = w.x * w.y + w.x * (w0.y + w3.y) + w.y * (w0.x + w3.x);
+  return clamp(r / sum, 0., 1.);
+}
+void main() {
+  float wide = uRes.x / uRes.y;
+  vec4 scene = smoothScene(v * .5 + .5);
+  vec3 col = scene.rgb;
+  float through = scene.a;
+  vec2 s = v * vec2(wide, 1.) - uShift;
+  float l = length(s);
+  float ang = uSwirl / (l * l + .05);
+  vec2 t = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * s * (1. + uSuck / (l * l + .015)) + uShift;
+  vec2 uv = t / vec2(wide, 1.) * .5 + .5;
+  float ink = texture(uText, uv).a * uName;
+  if (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) {
+    vec3 lit = mix(vec3(3.4, 3.3, 3.2), vec3(3., 1.15, .5), smoothstep(.95, .3, l) * .75) * uDark;
+    col = mix(col, pow(1. - exp(-lit * 1.25), vec3(.88)), ink * through);
+  }
+  float w = uPull.y / (l * l + .05);
+  vec2 b = mat2(cos(w), -sin(w), sin(w), cos(w)) * s * (1. + uPull.x / (l * l + .02)) + uShift;
+  vec2 k = (b - uBox.xy) / uBox.zw * .5 + .5;
+  vec3 shot = texture(uShot, k).rgb;
+  vec2 near = smoothstep(vec2(0.), vec2(.004), k) * smoothstep(vec2(0.), vec2(.004), 1. - k);
+  shot = mix(shot, shot * min(uB * 1.3 + .15, 1.), clamp(uPull.x * .5, 0., .8)) * uDark;
+  col = mix(col, shot, near.x * near.y * uPull.z * through);
+  col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)) + uTime) * 43758.5453) - .5) / 255.;
+  o = vec4(col, 1.);
 }`;
